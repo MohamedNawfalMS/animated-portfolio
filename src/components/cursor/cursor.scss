@@ -1,0 +1,19 @@
+@import "../../app.scss";
+
+.cursor {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1.5px solid orange;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none; // ensures it doesn’t block clicks
+  z-index: 9999;
+  mix-blend-mode: difference; // optional cool visual effect
+
+  @include mobile {
+    width: 30px;
+    height: 30px;
+  }
+}

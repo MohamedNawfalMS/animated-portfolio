@@ -1,0 +1,209 @@
+.services {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, #0c0c1d, #111132);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 60px 0;
+
+  .textContainer {
+    position: absolute;
+    top: 30px;
+    right: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+
+    p {
+      font-weight: 200;
+      font-size: 20px;
+      color: lightgray;
+      text-align: right;
+    }
+
+    hr {
+      width: 200px;
+      border: none;
+      border-top: 0.5px solid gray;
+    }
+  }
+
+  .titleContainer {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 40px;
+    margin-top: 120px;
+
+    .title {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+
+      img {
+        width: 300px;
+        height: 100px;
+        border-radius: 50px;
+        object-fit: cover;
+      }
+
+      h1 {
+        font-size: 96px;
+        font-weight: 100;
+        color: white;
+      }
+
+      button {
+        border-radius: 50px;
+        background-color: orange;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        transition: 0.3s ease;
+        color: #111132;
+        padding: 10px 30px;
+        font-weight: 600;
+
+        &:hover {
+          background-color: #ffb84d;
+          transform: scale(1.05);
+        }
+      }
+    }
+  }
+
+  .listContainer {
+    flex: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    max-width: 1366px;
+    margin: 0 auto;
+    gap: 30px;
+    flex-wrap: wrap;
+
+    .box {
+      position: relative;
+      flex: 1;
+      min-width: 280px;
+      padding: 40px 30px;
+      border-radius: 20px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.4s ease;
+
+      /* gradient border using pseudo-element */
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 20px;
+        padding: 1px;
+        background: linear-gradient(135deg, orange, #ffcc70);
+        -webkit-mask: 
+          linear-gradient(#fff 0 0) content-box, 
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+      }
+
+      &:hover::before {
+        opacity: 1; /* glow appears */
+      }
+
+      &:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 25px rgba(255, 165, 0, 0.25);
+      }
+
+      h2 {
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+
+      p {
+        font-size: 16px;
+        color: lightgray;
+        line-height: 1.5;
+        flex-grow: 1;
+        margin-bottom: 30px;
+      }
+
+      button {
+        align-self: flex-start;
+        padding: 12px 24px;
+        background-color: orange;
+        color: #111132;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s ease;
+
+        &:hover {
+          background-color: #ffb84d;
+          transform: scale(1.05);
+        }
+      }
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 992px) {
+    .titleContainer .title h1 {
+      font-size: 72px;
+    }
+    .textContainer {
+      top: 15px;
+      right: 20px;
+      p {
+        font-size: 18px;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 40px 20px;
+    .titleContainer {
+      margin-top: 100px;
+      .title {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+    }
+    .listContainer {
+      flex-direction: column;
+      align-items: center;
+      .box {
+        width: 100%;
+        max-width: 500px;
+      }
+    }
+    .textContainer {
+      position: static;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 20px;
+      hr {
+        width: 150px;
+      }
+    }
+  }
+}
